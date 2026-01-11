@@ -7,7 +7,7 @@ Grapefruit Explosion is not the best choice of name imo - Parker
 - ***Main.java*** - Standard class found in FIRST FRC projects. First code execution. Calls the startRobot function located in *Robot.java*. Generally, this file is left unmodified and does not contain any of our own routines or variables.
 - ***Robot.java*** - Standard class found in FIRST FRC projects. Contains methods that are called during different stages of the match/different stages commanded by the driver station. These can be used to call higher-level routines to operate the robot, however since CommandScheduler replaces this functionality, we are mostly only using this Class to set up telemetry and start/stop CommandScheduler.
 - ***Constants.java*** - Our own Class. Contains global variables and centralizes our own configuration parameters to make them more easily editable. Currently contains the following objects:
-  -  **Mode** states for REAL, SIM, or REPLAY.  
+  -  `Mode` states for REAL, SIM, or REPLAY.  
 - ***RobotContainer.java*** - Our own Class. Configures CommandScheduler by binding commands from our subsystems to controller buttons and Command states. Here, we specify which Command states or controller buttons execute which commands of our subsystems. 
 - ***Telemetry.java*** - Auto-Generated Class by CTRE. Contains NetworkTable commands to communicate data to the Driver Station for basic stats as well as the 2d representation of the robot. 
 - **generated/** - Directory containing Classes with automatically-generated constants or settings using external tools Ex. from CTRE. Currently contains the following files:
@@ -21,5 +21,10 @@ Grapefruit Explosion is not the best choice of name imo - Parker
      -  Theoretical free speed of motors
      -  Final drive ratios
      -  Objects to combine/organize the above parameters to pass to our commands
--  **subsystems/** - Directory containing Classes with commands for our individual subsystems. Currently contains the following files:
+-  **subsystems/** - Directory containing Classes with commands for our individual subsystems. For more details on our individual subsystems, please see pages. Currently contains the following files:
    -  ***CommandSwerveDrivetrain.java*** - Our own Class. Contains the commands that operate the swerve drivetrain. Methods will take in requests from CommandScheduler that are defined in *RobotContainer.java* and perform the appropriate action on the drivetrain using the configuration from *generated/TunerConstants.java* and *Constants.java*. Also contains basic routines to support simulation. 
+
+## CommandScheduler
+
+The Command Scheduler is a Class provided by FIRST WPILib that allows us to define routines for our subsystems (called commands) and bind them to listeners for events such as robot states (teleop/auto) or joystick input. CommandScheduler will execute those commands for us based on which listener they are assigned to without writing conditionals and if-statements ourselves. This solution helps manage conflicts from multiple commands being given to a single piece of hardware from multiple places within our code, as it takes an object-oriented approach to linking our inputs and states with out our hardware commands and outputs. This results in significant changes to our code compared to more conventional approaches, as we do not rely on conditionals and if-statements to perform actions on our robot, nor do we use most of the methods provided for us in *Robot.java*.
+
