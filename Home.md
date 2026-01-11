@@ -21,7 +21,7 @@ Grapefruit Explosion is not the best choice of name imo - Parker
      -  Theoretical free speed of motors
      -  Final drive ratios
      -  Objects to combine/organize the above parameters to pass to our commands
--  **subsystems/** - Directory containing Classes with commands for our individual subsystems. For more details on our individual subsystems, please see pages. Currently contains the following files:
+-  **subsystems/** - Directory containing Classes with commands for our individual subsystems. For more details on our individual subsystems, please see pages [[SwerveDrivetrain Subsystem]], [[Shooter Subsystem]], and [[Collector Subsystem]]. Currently contains the following files:
    -  ***CommandSwerveDrivetrain.java*** - Our own Class. Contains the commands that operate the swerve drivetrain. Methods will take in requests from CommandScheduler that are defined in *RobotContainer.java* and perform the appropriate action on the drivetrain using the configuration from *generated/TunerConstants.java* and *Constants.java*. Also contains basic routines to support simulation. 
 
 ## CommandScheduler
